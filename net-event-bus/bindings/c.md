@@ -66,7 +66,9 @@ loop on an interval. Pass `NULL` as the cursor on the first call.
 
 The mesh handle is a different story: `net_mesh_register_channel`,
 `net_mesh_subscribe_channel` / `..._with_token`, and `net_mesh_publish` give C
-the full distributed-channel surface, with `net_mesh_recv_shard` for delivery.
+the full distributed-channel surface, with `net_mesh_recv_shard` (or
+`net_mesh_recv_shard_bytes`, whose payloads are bytes rather than base64 in
+JSON) for delivery.
 What C lacks is the TS/Python `node.channel()` convenience label over local
 ingestion.
 
@@ -106,9 +108,9 @@ program's C runtime does not matter.
 
 `ring_buffer_capacity` must be a **power of two and at least 1024**. It is
 validated in the shared core config at construction, so every binding raises the
-same way — and no compile or type check catches it. The default is 1,048,576
-(1M events per shard), which is also why a "demonstrate backpressure" snippet
-that emits a few thousand events into a default node drops nothing at all.
+same way — and no compile or type check catches it. The default is 65,536
+events per shard, which is also why a "demonstrate backpressure" snippet that
+emits a few thousand events into a default node drops nothing at all.
 
 Spelt `net_init("{\"ring_buffer_capacity\": 1024}")` in this binding.
 
